@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teen Quest Icebreaker</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fa;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+    }
+
+    .container {
+        background: white;
+        margin-top: 40px;
+        padding: 30px;
+        width: 90%;
+        max-width: 600px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .question-count {
+        color: #777;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .question {
+        font-size: 22px;
+        margin-bottom: 25px;
+        color: #222;
+    }
+
+    .option-btn {
+        width: 100%;
+        padding: 14px;
+        margin: 10px 0;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 2px solid #ddd;
+        background: #fafafa;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .option-btn:hover {
+        background: #e8f0fe;
+        border-color: #4285f4;
+    }
+
+    .option-btn.selected {
+        background: #4285f4;
+        color: white;
+        border-color: #4285f4;
+    }
+
+    .action-btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        background: #34a853;
+        color: white;
+        transition: 0.2s;
+    }
+
+    .action-btn:hover {
+        background: #2c8c46;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Teen Quest Icebreaker 🎮</h1>
+    <div id="question-count" class="question-count"></div>
+    <div id="question" class="question"></div>
+
+    <button id="option1" class="option-btn"></button>
+    <button id="option2" class="option-btn"></button>
+
+    <button id="submitBtn" class="action-btn hidden">Submit Answer</button>
+    <button id="nextBtn" class="action-btn hidden">Next Question</button>
+</div>
+
+<script>
+const questions = [
+    { q: "Which superpower would you choose?", o1: "Teleport anywhere instantly", o2: "Control one element" },
+    { q: "Which world would you rather live in?", o1: "A futuristic sci‑fi city", o2: "A magical fantasy forest" },
+    { q: "What’s your ideal weekend vibe?", o1: "Gaming + chilling at home", o2: "Going out with friends" },
+    { q: "Which challenge would you rather take on?", o1: "Solve a giant escape room", o2: "Create a short film in 24 hours" },
+    { q: "Pick your dream school perk:", o1: "Unlimited snacks all day", o2: "School starts at 10 AM" },
+    { q: "Which pet would you rather have?", o1: "A tiny friendly dragon", o2: "A super‑smart talking fox" },
+    { q: "What’s your go‑to creative outlet?", o1: "Drawing or crafting", o2: "Music or performing" },
+    { q: "Which adventure sounds more fun?", o1: "Hiking a mountain", o2: "Exploring a theme park" },
+    { q: "Which would you rather master?", o1: "Learning any language instantly", o2: "Playing any instrument perfectly" },
+    { q: "Pick a dream hangout spot:", o1: "A private beach", o2: "A rooftop lounge with city views" },
+    { q: "Which challenge would you crush?", o1: "A baking competition", o2: "A detective mystery challenge" },
+    { q: "What’s your ideal group activity?", o1: "Karaoke night", o2: "Board game tournament" },
+    { q: "Which future path sounds cooler?", o1: "Space explorer", o2: "Scientist who invents new tech" },
+    { q: "Which would you rather win?", o1: "A talent show", o2: "A year of free event tickets" },
+    { q: "Which team role fits you best?", o1: "The strategist", o2: "The hype‑energy motivator" }
+];
+
+let index = 0;
+let selected = null;
+
+const qCount = document.getElementById("question-count");
+const qText = document.getElementById("question");
+const opt1 = document.getElementById("option1");
+const opt2 = document.getElementById("option2");
+const submitBtn = document.getElementById("submitBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+function loadQuestion() {
+    selected = null;
+    submitBtn.classList.add("hidden");
+    nextBtn.classList.add("hidden");
+
+    opt1.classList.remove("selected");
+    opt2.classList.remove("selected");
+
+    const q = questions[index];
+    qCount.textContent = `Question ${index + 1} of ${questions.length}`;
+    qText.textContent = q.q;
+    opt1.textContent = q.o1;
+    opt2.textContent = q.o2;
+}
+
+opt1.addEventListener("click", () => {
+    selected = 1;
+    opt1.classList.add("selected");
+    opt2.classList.remove("selected");
+    submitBtn.classList.remove("hidden");
+});
+
+opt2.addEventListener("click", () => {
+    selected = 2;
+    opt2.classList.add("selected");
+    opt1.classList.remove("selected");
+    submitBtn.classList.remove("hidden");
+});
+
+submitBtn.addEventListener("click", () => {
+    submitBtn.classList.add("hidden");
+    nextBtn.classList.remove("hidden");
+});
+
+nextBtn.addEventListener("click", () => {
+    index++;
+    if (index < questions.length) {
+        loadQuestion();
+    } else {
+        qText.textContent = "You're all done! Thanks for playing 🎉";
+        opt1.classList.add("hidden");
+        opt2.classList.add("hidden");
+        qCount.classList.add("hidden");
+        nextBtn.classList.add("hidden");
+    }
+});
+
+loadQuestion();
+</script>
+
+</body>
+</html>
